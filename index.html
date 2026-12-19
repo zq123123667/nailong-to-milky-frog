@@ -3,7 +3,13 @@
 <title>From Nailong to Milky Frog · Meme Files</title>
 <meta name="description" content="From an AI avatar to campus cutouts, a 15-scene interactive story about how a joke travels.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ctext y='42' font-size='42'%3E%F0%9F%90%B8%3C/text%3E%3C/svg%3E">
-<style>@font-face{font-family:Gallery;src:url(head.woff2)}@font-face{font-family:Gallery;font-style:italic;src:url(italic.woff2)}@font-face{font-family:Space;src:url(space.woff2);font-weight:400 550}@font-face{font-family:Space;src:url(bold.woff2);font-weight:600 900}
+<link rel="preload" href="posters/v0.jpg" as="image" fetchpriority="high" media="(min-aspect-ratio:901/1000)">
+<link rel="preload" href="head.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="three.js" as="script">
+<link rel="preload" href="model.js?v=2" as="script">
+<link rel="preload" href="frog-lite.glb" as="fetch" crossorigin>
+<style>@font-face{font-display:swap;font-family:Gallery;src:url(head.woff2)}@font-face{font-display:swap;font-family:Gallery;font-style:italic;src:url(italic.woff2)}@font-face{font-display:swap;font-family:Space;src:url(space.woff2);font-weight:400 550}@font-face{font-display:swap;font-family:Space;src:url(bold.woff2);font-weight:600 900}
 *{box-sizing:border-box;padding:0;margin:0}button,a{color:inherit;font:inherit}button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,#actor:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
 :root{--ink:#0d3028;--white:#fff8e6;--y:#ffd472;--fg:var(--white);--hot:var(--y);--bg:#061613;--glow:#236350;--scale:1}
 html,body{width:100%;height:100%;overflow:hidden}body{background:#03100e;color:var(--fg);font:500 24px/1.4 Space,Arial,"Microsoft YaHei",sans-serif}
@@ -156,7 +162,7 @@ dialog::backdrop{background:#040e0bd4;backdrop-filter:blur(10px)}
 <p lang="zh" class="zh">2020 年，深圳第七印象推出了奶龙。圆肚子、大眼睛成了这只小黄龙的招牌。</p>
 <div class="stats"><span><b>39M+</b>followers</span><span><b>200+</b>brand partners</span><span><b>2,000+</b>products</span></div>
 <small>Figures reported by ifeng in 2026</small></div>
-<div class="picture tilt"><button class="photo"><img src="media/01.jpg" alt="Nailong running through a sunny courtyard"></button><div class="hand">The original dragon</div></div></section>
+<div class="picture tilt"><button class="photo"><img loading="lazy" decoding="async" src="media/01.jpg" alt="Nailong running through a sunny courtyard"></button><div class="hand">The original dragon</div></div></section>
 <section data-name="The AI avatar" class="night accident">
 
 <div class="copy"><div class="kicker">October 2024 &nbsp; / &nbsp; The avatar</div>
@@ -179,7 +185,7 @@ dialog::backdrop{background:#040e0bd4;backdrop-filter:blur(10px)}
 <p>Fans gave Nailong a huge belly laugh. Put a straight-faced frog next to him and suddenly you have a reaction shot.</p>
 <p class="zh" lang="zh">网友让奶龙捧腹大笑，再把一脸严肃的奶蛙放在旁边。两张脸放一起，就有了笑点。</p>
 <button class="act" data-do="swap">Bring them closer</button></div>
-<div class="picture duo"><button class="photo"><img src="media/03.jpg" alt="The belly laugh"></button><button class="photo"><img src="media/04.jpg" alt="Laughing Nailong beside the unimpressed Milky Frog"></button></div></section>
+<div class="picture duo"><button class="photo"><img loading="lazy" decoding="async" src="media/03.jpg" alt="The belly laugh"></button><button class="photo"><img loading="lazy" decoding="async" src="media/04.jpg" alt="Laughing Nailong beside the unimpressed Milky Frog"></button></div></section>
 <section data-name="How to speak frog" class="violet grammar">
 
 <div class="copy"><div class="kicker">A reaction in four moves</div><h2>How to <em>speak frog</em></h2>
@@ -196,7 +202,7 @@ dialog::backdrop{background:#040e0bd4;backdrop-filter:blur(10px)}
 <p>Students passed frog cutouts around more than 100 campuses. Then they held an online vote for the best-looking campus frog.</p>
 <p class="zh" lang="zh">上百所高校的学生开始传递奶蛙立牌，还在网上发起了“最美校园奶蛙”评选。</p>
 <button class="act" data-do="rain">Drop 100 frogs</button></div>
-<div class="picture tilt"><button class="photo"><img src="media/05.jpg" alt="Campus frog cutouts photographed at different universities"></button><div class="hand">Where would ours go?</div></div></section>
+<div class="picture tilt"><button class="photo"><img loading="lazy" decoding="async" src="media/05.jpg" alt="Campus frog cutouts photographed at different universities"></button><div class="hand">Where would ours go?</div></div></section>
 <section data-name="The Nai family" class="bubble family">
 
 <div class="copy"><div class="kicker">The Nai family &nbsp; / &nbsp; 奶式家族</div>
@@ -204,12 +210,12 @@ dialog::backdrop{background:#040e0bd4;backdrop-filter:blur(10px)}
 <p>Fans borrowed the yellow skin, the blank stare and even the first part of the name. Soon the frog had a dog, a cat and an egg in the family.</p>
 <p class="zh" lang="zh">黄色、呆萌神情，再加一个“奶”字。奶狗、奶猫、奶蛋就这样成了一家人。</p>
 <div class="prompt">What would you add to the family?</div>
-</div><div class="picture duo"><button class="photo"><img src="media/06.jpg" alt="Three yellow characters that fans grouped together"></button><button class="photo"><img src="media/07.jpg" alt="A cat and three yellow internet characters"></button></div></section>
+</div><div class="picture duo"><button class="photo"><img loading="lazy" decoding="async" src="media/06.jpg" alt="Three yellow characters that fans grouped together"></button><button class="photo"><img loading="lazy" decoding="async" src="media/07.jpg" alt="A cat and three yellow internet characters"></button></div></section>
 <section data-name="The frog museum" class="museum night">
 <div class="copy"><div class="kicker">Milk Frog Art History</div><h2>Who let the <em>frog</em> into the museum?</h2></div>
-<div class="gallery"><button class="photo"><img src="media/09.jpg" alt="Milky Frog as the Mona Lisa"><span>Mona Lisa</span></button>
-<button class="photo"><img src="media/10.jpg" alt="Melting frogs in The Persistence of Memory"><span>The Persistence of Memory</span></button>
-<button class="photo"><img src="media/11.jpg" alt="Milky Frog in The Swing"><span>The Swing</span></button></div>
+<div class="gallery"><button class="photo"><img loading="lazy" decoding="async" src="media/09.jpg" alt="Milky Frog as the Mona Lisa"><span>Mona Lisa</span></button>
+<button class="photo"><img loading="lazy" decoding="async" src="media/10.jpg" alt="Melting frogs in The Persistence of Memory"><span>The Persistence of Memory</span></button>
+<button class="photo"><img loading="lazy" decoding="async" src="media/11.jpg" alt="Milky Frog in The Swing"><span>The Swing</span></button></div>
 <p class="zh" lang="zh">网友把奶蛙放进世界名画。你第一眼认出的是哪一幅？</p></section>
 <section data-name="The mock exam" class="sun exam">
 
@@ -218,26 +224,26 @@ dialog::backdrop{background:#040e0bd4;backdrop-filter:blur(10px)}
 <p>Fans wrote a textbook and set a mock final. People took the test and posted their scores.</p>
 <p class="zh" lang="zh">网友编教材、出模拟期末卷，还真的有人参加考试，晒出了成绩。</p>
 <div class="quiz"><b>What did the user ask AI to draw?</b><div><button data-do="no">A frog</button><button data-do="yes">A dragon</button><button data-do="no">A cat</button></div><div id="answer" role="status"></div></div></div>
-<div class="picture tilt"><button class="photo"><img src="media/12.jpg" alt="The fan-made textbook and mock final exam"></button><div class="hand">This counts as revision.</div></div></section>
+<div class="picture tilt"><button class="photo"><img loading="lazy" decoding="async" src="media/12.jpg" alt="The fan-made textbook and mock final exam"></button><div class="hand">This counts as revision.</div></div></section>
 <section data-name="A frog in your pocket" class="violet app">
 
 <div class="copy"><div class="kicker">From the App Store to Steam</div><h2>Tap the <em>frog.</em></h2>
 <p>An app lets you play the laugh backwards or on repeat. In November 2026, a frog game even appeared on Steam.</p>
 <p lang="zh" class="zh">奶蛙 App 可以倒放和循环笑声。2026 年 11 月，奶蛙还出现在了 Steam 游戏里。</p>
 <button class="act" data-do="tap">Make him laugh</button><span id="taps" aria-live="polite"></span></div>
-<div class="picture promo"><button class="photo"><img src="media/14.jpg" alt="Milky Frog app on the App Store"></button><button class="photo"><img src="media/15.jpg" alt="The Steam game featuring Milky Frog"></button></div></section>
+<div class="picture promo"><button class="photo"><img loading="lazy" decoding="async" src="media/14.jpg" alt="Milky Frog app on the App Store"></button><button class="photo"><img loading="lazy" decoding="async" src="media/15.jpg" alt="The Steam game featuring Milky Frog"></button></div></section>
 <section data-name="How a remix spreads" class="blue process">
 <div class="copy"><div class="kicker">The next remix</div><h2>One post <em>leads to another</em></h2></div>
-<div class="strips"><div><button class="photo"><img src="media/03.jpg" alt="Laughing dragon"></button><h3>Start with a joke</h3><p>Pick a face your friends know.</p></div>
-<div><button class="photo"><img src="media/13.jpg" alt="Artists reinterpreting the frog in painting and embroidery"></button><h3>Change the medium</h3><p>Paint it or stitch it into fabric.</p></div>
-<div><button class="photo"><img src="media/08.jpg" alt="A virtual gallery of frog paintings"></button><h3>Share the result</h3><p>Give someone else a starting point.</p></div></div>
+<div class="strips"><div><button class="photo"><img loading="lazy" decoding="async" src="media/03.jpg" alt="Laughing dragon"></button><h3>Start with a joke</h3><p>Pick a face your friends know.</p></div>
+<div><button class="photo"><img loading="lazy" decoding="async" src="media/13.jpg" alt="Artists reinterpreting the frog in painting and embroidery"></button><h3>Change the medium</h3><p>Paint it or stitch it into fabric.</p></div>
+<div><button class="photo"><img loading="lazy" decoding="async" src="media/08.jpg" alt="A virtual gallery of frog paintings"></button><h3>Share the result</h3><p>Give someone else a starting point.</p></div></div>
 <p class="zh" lang="zh">从一个熟悉的笑点出发，用国画、刺绣或虚拟展览重新演绎，再交到下一个人手里。</p></section>
 <section data-name="Who owns a meme?" class="night rights">
 <div class="copy"><div class="kicker">December 2026 &nbsp; / &nbsp; The dispute</div><h2>Who can <em>sell</em><br>the frog?</h2>
 <p>Nailong’s studio challenged the commercial use of Milky Frog. Naiwa Technology said it had filed 190 trademark applications. Six for the name had been approved.</p>
 <p class="zh" lang="zh">奶龙运营方对奶蛙的商业使用提出异议。奶蛙科技称已申请 190 件相关商标，其中 6 件文字商标已获准注册。</p>
 <small>Reported by Lianhe Zaobao, 18 December 2026</small></div>
-<div class="picture duo"><button class="photo"><img src="media/16.jpg" alt="Records of trademark applications for the name 奶蛙"></button><button class="photo"><img src="media/17.jpg" alt="Fans debating who the frog belongs to"></button></div>
+<div class="picture duo"><button class="photo"><img loading="lazy" decoding="async" src="media/16.jpg" alt="Records of trademark applications for the name 奶蛙"></button><button class="photo"><img loading="lazy" decoding="async" src="media/17.jpg" alt="Fans debating who the frog belongs to"></button></div>
 </section>
 <section data-name="Your turn" class="violet finale">
 <div class="copy"><div class="kicker">Your turn</div>
@@ -245,7 +251,7 @@ dialog::backdrop{background:#040e0bd4;backdrop-filter:blur(10px)}
 <p>Your group project is due at midnight. It’s 11:59. Someone asks, “Are we done?”</p>
 <p class="zh" lang="zh">奶龙给人安慰，奶蛙让人苦中作乐。小组作业午夜截止。现在是 23:59，群里有人问“做完了吗？”你会发哪一个？</p>
 <div class="choices"><button class="act" data-do="dragon">Nailong</button><button class="act" data-do="frog">Milky Frog</button></div><div id="chosen" role="status"></div></div>
-<div class="picture"><button class="photo"><img src="media/01.jpg" alt="Nailong"></button></div>
+<div class="picture"><button class="photo"><img loading="lazy" decoding="async" src="media/01.jpg" alt="Nailong"></button></div>
 </section>
 <section data-name="Sources and credits" class="night credits">
 <div class="copy"><div class="kicker">Sources &amp; credits</div><h2>Behind <em>the frog</em></h2>
@@ -261,7 +267,7 @@ dialog::backdrop{background:#040e0bd4;backdrop-filter:blur(10px)}
 
 
 </div>
-<div id="actor" role="button" title="Drag to rotate · Scroll to zoom · Tap to laugh · Double-click to reset" tabindex="0" aria-label="Milky Frog model. Drag to rotate, scroll to zoom, or press Enter to play."><img id="still" src="hero.png" alt="Milky Frog"></div>
+<div id="actor" role="button" title="Drag to rotate · Scroll to zoom · Tap to laugh · Double-click to reset" tabindex="0" aria-label="Milky Frog model. Drag to rotate, scroll to zoom, or press Enter to play."><img id="still" loading="lazy" fetchpriority="low" data-src="hero.png" alt="Milky Frog"></div>
 <footer><div id="counter"><b id="number">01</b><span>/</span>15</div><div id="track"></div><div id="nav"></div></footer>
 </main>
 <dialog id="panel"><div class="paneltop"><h2></h2><button id="closePanel" title="Close · Esc" aria-label="Close"></button></div><div id="inside"></div></dialog>
@@ -316,7 +322,10 @@ function show(n,change=true){
  n=Math.max(0,Math.min(slides.length-1,n));let old=idx;idx=n;
  if(one('#rain')){cancelAnimationFrame(anim);one('#rain').remove()}
  if(change&&old!==idx)frame.classList.add('moving');
- const slide=slides[idx];slides.forEach((s,i)=>s.classList.toggle('current',idx===i));
+ const slide=slides[idx];
+ all('img',slide).forEach(el=>{el.loading='eager';el.fetchPriority='high'});
+ if(idx>0 && slides[idx+1])all('img',slides[idx+1]).forEach(el=>{el.loading='eager'});
+ if(idx>=4 || mobile.matches){const img=one('#still');if(!img.src){img.loading='eager';img.src=img.dataset.src;}}slides.forEach((s,i)=>s.classList.toggle('current',idx===i));
  let style=getComputedStyle(slide);
  for(let k of ['--bg','--glow','--hot','--fg'])root.style.setProperty(k,style.getPropertyValue(k));
  one('meta[name=theme-color]').content=style.getPropertyValue('--bg').trim();
@@ -377,7 +386,10 @@ actor.onpointerup=()=>{if(down&&down.moved<6)laugh();down=null};actor.onpointerc
 actor.ondblclick=reset;actor.onwheel=e=>{e.preventDefault();window.frog?.zoom(e.deltaY)};
 actor.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();laugh()}};
 function laugh(){window.frog?.laugh();tone('laugh');actor.classList.remove('bounce');void actor.offsetWidth;actor.classList.add('bounce');if(idx===10)one('#taps').textContent='Ha! × '+(++taps)}
-function rain(){
+async function rain(){
+ const sprite=one('#still');sprite.loading='eager';sprite.fetchPriority='high';
+ try{await sprite.decode()}catch{toast('Image unavailable');return}
+ if(idx!==6)return;
  if(one('#rain')){cancelAnimationFrame(anim);one('#rain').remove()}
  let c=document.createElement('canvas');c.id='rain';document.body.append(c);const ctx=c.getContext('2d'),w=c.width=innerWidth,h=c.height=innerHeight,born=performance.now(),img=one('#still'),drops=Array.from({length:100},(_,i)=>({x:Math.random()*w,r:Math.random()*4-2,delay:i*25,size:(.032+Math.random()*.06)*w}));
  function paint(t){ctx.clearRect(0,0,w,h);for(let d of drops){let f=(t-born-d.delay)/1650;if(f<0||f>1)continue;ctx.save();ctx.translate(d.x+Math.sin(f*7)*40,-d.size+(h+2*d.size)*f*f);ctx.rotate(d.r*f*3);ctx.drawImage(img,-.415*d.size,-d.size/2,.83*d.size,d.size);ctx.restore()}if(t-born<4300)anim=requestAnimationFrame(paint);else c.remove()}
@@ -396,4 +408,4 @@ all('[data-do]').forEach(b=>b.onclick=()=>{
  if(k==='yes'||k==='no'){tone('tap');one('#answer').textContent=k==='yes'?'Correct! They wanted a Nailong avatar.':'Try again. Think of the original cartoon.'}
  if(k==='frog'||k==='dragon'){one('#chosen').textContent=k==='dragon'?'Nailong says, “We’ve got this!”':'Milky Frog has left the chat.';if(k==='frog')laugh();else one('.finale .photo').animate([{rotate:'0deg'},{rotate:'12deg'},{rotate:'0deg'}],500)}
 });
-</script><script src="three.js" defer></script><script src="model.js" defer></script></body></html>
+</script><script src="three.js" defer></script><script src="model.js?v=2" defer></script></body></html>

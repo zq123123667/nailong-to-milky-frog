@@ -6,7 +6,7 @@ try {
  const gl=canvas.getContext('webgl2',{alpha:true,antialias:true});
  if(!gl||!window.THREE)return fallback();
  const T=window.THREE,encoded=one('#frog64');
- const data=encoded?Uint8Array.from(atob(encoded.textContent),c=>c.charCodeAt(0)).buffer:await (await fetch('frog.glb')).arrayBuffer();
+ const data=encoded?Uint8Array.from(atob(encoded.textContent),c=>c.charCodeAt(0)).buffer:await (await fetch('frog-lite.glb')).arrayBuffer();
  const loader=new GLTFL().setMeshoptDecoder(MeshoptDecoder),gltf=await loader.parseAsync(data,'');
  const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:true});
  renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.03;renderer.setClearColor(0x000000,0);
@@ -24,6 +24,7 @@ try {
             uBlink:{value:0},
             uLidUv:{value:new THREE.Vector2(0.3214, 0.3800)},
             uLid:{value:new THREE.Color(0.871, 0.451, 0.0137)} };
+// The repacked mesh uses unsigned 14-bit coordinates. Map its bounds to the original eyelid reference space.
 function installLids(root){
   root.traverse(function(o){
     if(!o.isMesh) return;
@@ -34,7 +35,7 @@ function installLids(root){
       sh.uniforms.uLidUv = LID.uLidUv;
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', '#include <common>\nvarying vec3 vObj;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;');
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = (position - vec3(5384.5,8191.5,3629.0))/8191.5;');
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>',
           '#include <common>\nvarying vec3 vObj;\nuniform vec3 uEyeA; uniform vec3 uEyeB;\n' +
