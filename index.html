@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#081e1a">
+<title>From Nailong to Milky Frog · Meme Files</title>
+<meta name="description" content="From an AI avatar to campus cutouts, a 15-scene interactive story about how a joke travels.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 50'%3E%3Ctext y='42' font-size='42'%3E%F0%9F%90%B8%3C/text%3E%3C/svg%3E">
+<style>@font-face{font-family:Gallery;src:url(head.woff2)}@font-face{font-family:Gallery;font-style:italic;src:url(italic.woff2)}@font-face{font-family:Space;src:url(space.woff2);font-weight:400 550}@font-face{font-family:Space;src:url(bold.woff2);font-weight:600 900}
+*{box-sizing:border-box;padding:0;margin:0}button,a{color:inherit;font:inherit}button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,#actor:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+:root{--ink:#0d3028;--white:#fff8e6;--y:#ffd472;--fg:var(--white);--hot:var(--y);--bg:#061613;--glow:#236350;--scale:1}
+html,body{width:100%;height:100%;overflow:hidden}body{background:#03100e;color:var(--fg);font:500 24px/1.4 Space,Arial,"Microsoft YaHei",sans-serif}
+#frame{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform:translate(-50%,-50%) scale(var(--scale));overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 73% 41%,var(--glow),var(--bg) 64%)}
+#gl,#story,section{position:absolute;inset:0;width:100%;height:100%}#gl{pointer-events:none;opacity:0;transition:opacity .5s;z-index:-1}.world #gl{opacity:1}
+section{display:none;--fg:var(--white);--hot:var(--y);--bg:#061613;--glow:#30634d;color:var(--fg)}
+.origin,.timeline,.laugh,.campus,.family,.exam,.process,.rights{--fg:#0b3028;--bg:#fbf5e4;--glow:#bfc4a5;--hot:#94520e}
+section.current{display:block}
+#actor{position:absolute;z-index:3;cursor:grab;touch-action:none;user-select:none}#actor:active{cursor:grabbing}#actor img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(10px 12px 20px #001d1944)}#actor.ready img{display:none}
+#actor:not(.ready):before{content:"";position:absolute;bottom:-1%;left:10%;width:82%;height:8%;background:radial-gradient(ellipse,#06251c90,transparent 70%)}
+#actor:not(.ready).bounce{animation:hop .34s 3}#actor.paper:not(.ready){background:#fff5d9;box-shadow:6px 14px 21px #0006}
+@keyframes hop{50%{translate:0 -17px}}
+header,footer{position:absolute;left:78px;right:78px;display:flex;align-items:center;z-index:7;transition:color .56s}
+header{top:21px;height:76px;border-bottom:1px solid color-mix(in srgb,currentColor 23%,transparent);padding-bottom:9px}
+#home,nav,#nav,nav button,#nav button{display:flex;align-items:center;justify-content:center}#home{gap:13px}#home svg{width:42px;color:var(--hot)}#home b{font:400 29px Gallery,Georgia,serif;letter-spacing:-.6px}
+#chapter{margin-left:30px;padding-left:28px;border-left:1px solid #92897488;text-transform:uppercase;font:700 16px Space;letter-spacing:3px}
+#utility{margin-left:auto;gap:13px}nav button,#nav button,#closePanel{height:48px;width:48px;border-radius:50%;transition:background .18s,transform .2s}nav button:hover,#nav button:not(:disabled):hover,#closePanel:hover{background:color-mix(in srgb,var(--fg) 13%,transparent);transform:translateY(-2px)}nav button>svg{width:24px;height:24px;stroke-width:1.6}nav button>span{font:600 18px Space,"Microsoft YaHei",sans-serif}#cn{border:1px solid;width:50px;border-radius:5px;height:34px;margin-right:9px}nav button[aria-pressed=true]{color:var(--bg);background:var(--hot)}
+footer{bottom:26px;height:64px;gap:36px}#counter{display:flex;align-items:baseline;gap:12px;font:500 19px Space}#counter span{opacity:.65}#number{font:400 35px Gallery,serif;color:var(--hot)}#track{flex:1;display:flex;gap:6px}#track button{flex:1;padding:18px 0;min-width:0}#track button:before{content:"";display:block;background:currentColor;height:3px;opacity:.29;transition:.23s}#track button:hover:before{opacity:1;transform:scaleY(2)}#track button.past:before{opacity:.76}#track button.here:before{background:var(--hot);opacity:1;transform:scaleY(1.6)}
+#nav{gap:16px}#nav button{border:1.5px solid;width:55px;height:55px}#nav button:disabled{opacity:.36;cursor:default}#nav button#next{color:var(--bg);background:var(--hot);border-color:var(--hot)}#nav svg{width:27px;height:27px}
+.kicker,#dragline{font:700 19px/1.3 Space,Arial,sans-serif;text-transform:uppercase;letter-spacing:3.2px;display:flex;align-items:center;gap:17px;color:var(--hot)}
+.kicker:before{content:'';display:inline-block;width:49px;height:1.5px;background:currentColor}
+.opening{position:absolute;left:92px;top:227px;width:790px}.lockup{font:400 117px/1.055 Gallery,Georgia,serif;letter-spacing:-5.5px;margin:31px 0 37px}.lockup em,h2 em{font-style:italic;color:var(--hot)}
+.subline{font:500 32px/1.38 Space,Arial,sans-serif;max-width:605px;text-wrap:balance}.zh{display:none;font:500 24px/1.55 "Microsoft YaHei",sans-serif;margin-top:15px}.bilingual .zh{display:block}
+#dragline{position:absolute;bottom:109px;left:1162px;transform:translateX(-50%);font-size:15px;color:#ffebbc;letter-spacing:3px;gap:12px}#dragline:before,#dragline:after{content:"";width:33px;height:1px;background:#ffd67eaa}
+.copy{position:absolute;left:86px;top:120px;bottom:118px;width:686px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;z-index:2}
+h2{font:400 87px/1.045 Gallery,Georgia,serif;letter-spacing:-3px;text-wrap:balance}.copy .kicker{margin-bottom:22px}
+.copy>p:not(.zh){font-size:30px;line-height:1.38;margin-top:24px;text-wrap:pretty}.copy>p.zh{font-size:23px}
+.copy small{font-size:19px;margin-top:24px}
+.act,.quiz button,.notes #inside button{padding:13px 29px;font:700 23px Space,"Microsoft YaHei",sans-serif;border:1.5px solid currentColor;color:var(--fg);border-radius:4px;transition:background .2s,transform .2s}.act:hover,.quiz button:hover{background:var(--fg);color:var(--bg);transform:translateY(-3px)}.act:active,.quiz button:active{transform:translateY(2px)}
+.copy>.act,.choices{margin-top:33px}.choices{display:flex;gap:19px}
+.picture{position:absolute;left:848px;top:161px;width:530px;perspective:1400px;z-index:1;transform-style:preserve-3d}
+.photo{position:relative;max-width:100%;display:block;cursor:zoom-in;padding:12px;background:#fffaf0;box-shadow:0 0 0 1px #806a46,3px 0 #9d885f,6px 1px #614d31,10px 5px 10px #10170826,20px 28px 35px #131b1557;transition:translate .5s,scale .45s,rotate .55s;transform:perspective(1100px) rotateY(-13deg)}
+.photo img{width:100%;display:block;object-fit:cover}.photo:hover{scale:1.035;z-index:6;translate:0 -8px}.hand,.prompt,.asidehand,.gallery span{font:italic 400 31px/1.2 Gallery,Georgia,serif}.hand{margin-top:31px}.prompt{margin-top:24px;color:var(--hot)}
+.asidehand{position:absolute;right:102px;bottom:127px;color:var(--hot);font-size:36px;z-index:4;pointer-events:none}
+.stats{display:flex;gap:42px;margin-top:37px}.stats span{font-size:21px}.stats b{display:block;font:400 57px/1.1 Gallery,Georgia,serif;color:var(--hot);margin-bottom:7px}
+.origin .picture{left:817px;top:174px;width:398px}.origin .photo{transform:perspective(1400px) rotateY(17deg)}.origin .hand{text-align:center}.accident .copy{width:717px}.accident .asidehand{display:none}
+.timepath{margin:32px 0 0;border-left:1px solid #a68058;padding-left:34px}.timepath>div{position:relative}.timepath>div+div{margin-top:21px}.timepath b{font:400 38px/1.26 Gallery;color:var(--hot)}.timepath p{font-size:28px;max-width:620px}.timepath b:before{content:"";position:absolute;left:-41px;top:15px;width:13px;height:13px;border-radius:100%;background:var(--hot)}
+.laugh .copy{width:609px}.duo{left:1193px;top:154px;width:314px}.duo .photo{position:absolute;width:269px}.duo .photo:nth-child(2){top:327px;right:0;width:280px;transform:perspective(1100px) rotateY(-19deg)}
+.laugh.reveal .duo .photo:nth-child(2){translate:-45px -97px;scale:1.28;z-index:4}
+.grammar h2{font-size:77px}.grammar .copy{width:735px}.moves{width:100%;margin-top:26px}.moves button{display:flex;width:100%;align-items:center;text-align:left;min-height:76px;border-top:1px solid #ffffff4a;font-size:23px}.moves b{font:400 italic 39px Gallery;width:156px;color:var(--hot)}.moves button:hover,.moves button.selected{background:#ffffff15}.grammar .asidehand{bottom:112px;right:295px}
+.campus .copy{left:526px;width:478px}.campus h2{font-size:70px}.campus .copy>p:not(.zh){font-size:27px}.campus .picture{left:1054px;width:444px;top:223px}.campus .hand{text-align:center}
+.family .duo{left:817px;top:172px;width:520px}.family .duo .photo:first-child{width:396px;transform:perspective(1100px) rotateY(21deg)}.family .duo .photo:nth-child(2){top:276px;left:59px;width:298px;transform:perspective(1100px) rotateY(13deg)}
+.museum .copy,.process .copy{width:1444px;top:137px;bottom:auto;align-items:center;text-align:center}.museum .copy .kicker,.process .copy .kicker{margin-bottom:14px}
+.museum h2,.process h2{font-size:71px}.gallery,.strips{position:absolute;top:325px;left:376px;right:84px;display:flex;justify-content:center;align-items:center;gap:44px;perspective:1260px}
+.gallery .photo{padding:9px;background:#39230b;box-shadow:0 0 0 3px #ad803d,0 0 0 6px #5e3a11,0 0 0 8px #f6d89d,6px 3px 0 9px #654627,0 28px 24px #02121099;transform:rotateY(0deg)}.gallery button:first-child{transform:rotateY(24deg)}.gallery button:nth-child(3){transform:rotateY(-24deg)}.gallery img{height:315px;width:auto}.gallery span{font:500 21px Space;position:absolute;top:calc(100% + 26px);left:50%;transform:translateX(-50%);white-space:nowrap}
+.museum>.zh,.process>.zh{position:absolute;left:370px;right:80px;bottom:106px;text-align:center}.exam h2{font-size:68px}.exam .picture{left:1055px;top:231px;width:464px}.quiz{margin-top:26px;font-size:25px}.quiz>div{display:flex;gap:13px;margin-top:14px}.quiz button{font-size:22px;padding:8px 19px}.quiz #answer{font-size:22px;color:var(--hot);font-weight:700;min-height:35px}
+.app .copy{width:463px}.app h2{font-size:72px}.app .promo{left:1159px;top:168px;width:327px;display:flex;flex-direction:column;align-items:center;gap:22px}.promo button:first-child{width:278px}.app #taps{font:400 italic 31px Gallery;color:var(--hot);margin-top:16px;min-height:42px}
+.strips{gap:35px;align-items:flex-start;top:323px;left:453px}.strips>div{width:322px}.strips button{width:100%;padding:7px;transform:perspective(1000px) rotateY(-10deg)}.strips img{height:211px}.strips>div:first-child img{object-position:center 64%}.strips>div:nth-child(2) img{object-position:50% 70%}.strips h3{font:400 32px/1.1 Gallery;letter-spacing:-.6px;margin:25px 0 10px;color:var(--hot)}.strips p{font-size:23px}
+.rights .copy{left:583px;width:559px}.rights h2{font-size:75px}.rights .copy>p:not(.zh){font-size:27px}.rights .duo .photo{width:277px}.rights .duo .photo:nth-child(2){width:277px;top:301px}
+.finale .copy{width:613px}.finale h2{font-size:76px}.finale .picture{width:310px;left:756px;top:268px}.finale .photo{transform:perspective(1300px) rotateY(19deg)}#chosen{font-size:25px;margin-top:23px;min-height:42px;color:var(--hot)}
+.credits .copy{width:865px}.credits h2{font-size:76px}.links{width:100%;margin-top:22px}.links a{display:flex;align-items:center;border-bottom:1px solid #ffffff61;font-size:24px;padding:12px 0;text-decoration:none}.links b{color:var(--hot);width:238px}.links a:hover span{text-decoration:underline}.credits .asidehand{right:220px;bottom:118px}
+.sr{position:fixed;overflow:hidden;width:1px;height:1px;left:-10px;top:-10px}#toast{opacity:0;pointer-events:none;position:fixed;left:50%;top:15%;transform:translateX(-50%);padding:8px 18px;background:#122823;color:white;font-size:17px;border-radius:8px;transition:opacity .2s;z-index:20}#toast.show{opacity:1}
+#rain{position:fixed;inset:0;z-index:8;pointer-events:none;width:100%;height:100%}
+@keyframes lift{from{opacity:0;translate:0 19px}to{opacity:1;translate:0 0}}@keyframes focusIn{from{opacity:0;transform:perspective(1200px) translateZ(-150px) rotateY(-26deg)}to{opacity:1;transform:perspective(1200px) translateZ(0)}}
+.current .copy,.current .opening,.current .asidehand,.current>.zh{animation:lift .68s .23s both}.current .picture,.current .gallery,.current .strips{animation:focusIn .94s .18s both cubic-bezier(.2,.76,.28,1)}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+
+#frame{transition:color .4s}.world #story{perspective:1600px}.world .picture{will-change:transform}
+#frame:has(.accident.current) footer{background:linear-gradient(90deg,transparent,#05181630 45%,#051816aa);padding:0 15px;border-radius:4px}
+#frame:has(.accident.current) #track button:before{opacity:.62}
+#frame:has(.accident.current) #track button.here:before{opacity:1}
+#frame:has(.accident.current) #next{border:1px solid #221600}
+#dragline{bottom:126px;font-size:14px;letter-spacing:2.2px;text-shadow:0 1px 4px black}
+#reaction,.credits .asidehand{font:600 16px/1.12 Space,sans-serif;letter-spacing:2px;text-transform:uppercase;bottom:117px;right:auto;transform:translateX(-50%);left:1168px;text-shadow:0 1px 3px #000}.credits .asidehand{left:1276px;bottom:126px}
+.grammar .moves button.selected{padding-left:10px}
+#actor:focus-visible{outline-offset:-8px}
+@media(max-aspect-ratio:9/10){
+body{font-size:17px;background:var(--bg)}
+#frame{inset:0;width:100%;height:100%;transform:none;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+header,footer{position:relative;inset:auto;flex-shrink:0;height:59px;padding:0 4vw;gap:9px;background:var(--bg)!important}#chapter{display:none}#home svg{width:32px}#home b{font-size:20px}#home{gap:6px}#utility{gap:3px}nav button{height:38px;width:33px}nav button>svg{width:20px;height:20px}#cn{height:30px;width:35px;margin:0 3px}nav button>span{font-size:15px}#play,#help{display:none}
+footer{height:65px;padding-bottom:env(safe-area-inset-bottom)}#nav{gap:7px}#nav button{width:38px;height:38px}#nav svg{width:22px}#counter{font-size:14px;gap:5px}#number{font-size:23px}#track{gap:3px}#track button:before{height:4px}
+#story{position:relative;inset:auto;flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+section{position:relative;inset:auto;isolation:isolate;padding:23px 6vw 12px;min-height:100%;height:auto;background:var(--bg);overflow:hidden}
+section.current{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.cover{padding:5vw 0 0}.opening{position:static;margin:auto;width:89vw}.cover .kicker{font-size:clamp(10px,3.2vw,18px);letter-spacing:.12em}.lockup{font-size:clamp(48px,14.6vw,100px);margin:16px 0 20px;letter-spacing:-.035em;line-height:1.01}
+.cover .subline{max-width:85vw;font-size:clamp(17px,4.7vw,25px);text-wrap:balance}.cover .zh{font-size:16px}.cover #dragline,.asidehand,#reaction,.timeline .picture{display:none}
+#actor,#actor.ready{position:relative!important;order:3;inset:auto!important;width:min(98vw,450px)!important;height:min(108vw,500px)!important;margin:18px auto 0;flex-shrink:0}
+#actor img{max-height:92%}.cover #actor{margin:0 auto;max-height:49svh;max-width:44svh}
+#actor #gl{mask-image:linear-gradient(transparent,#000 14% 88%,transparent),linear-gradient(to right,transparent,#000 9% 91%,transparent);mask-composite:intersect}
+.copy,.museum .copy,.process .copy,.grammar .copy,.app .copy,.credits .copy,.campus .copy,.rights .copy,.laugh .copy,.accident .copy,.finale .copy{position:static;width:100%;display:block}
+.kicker{font-size:14px;letter-spacing:1.2px;gap:11px}.kicker:before{width:26px}.copy .kicker{margin-bottom:16px}
+h2,.grammar h2,.app h2,.exam h2,.process h2,.museum h2,.credits h2,.finale h2,.rights h2,.campus h2{font-size:clamp(36px,10.5vw,66px);letter-spacing:-1px}.copy>p:not(.zh),.campus .copy>p:not(.zh),.rights .copy>p:not(.zh){font-size:clamp(18px,4.6vw,24px);margin-top:18px}.copy>p.zh,.zh{font-size:16px}.copy small{font-size:14px}
+.picture,.duo,.app .promo,.finale .picture,.exam .picture,.origin .picture,.campus .picture,.family .duo{position:relative;inset:auto;width:82%;margin:29px auto 5px}
+.photo,.origin .photo,.duo .photo:nth-child(2),.family .duo .photo:first-child,.family .duo .photo:nth-child(2),.finale .photo{padding:6px;box-shadow:2px 1px #92785c,8px 13px 24px #07101745;transform:none}
+.hand,.prompt{font-size:22px;margin-top:16px}.stats{gap:15px;margin-top:20px;justify-content:space-between}.stats span{font-size:14px}.stats b{font-size:8.5vw}
+.act,.quiz button{font-size:17px;padding:9px 14px}.copy>.act,.choices{margin-top:20px}.timepath{margin:20px 0 0}.timepath p{font-size:18px}.timepath b{font-size:26px}.timepath b:before{top:10px}
+.duo,.family .duo{width:99%;display:flex;align-items:center;gap:15px}.duo .photo:first-child,.duo .photo:nth-child(2),.family .duo .photo:first-child,.family .duo .photo:nth-child(2),.rights .duo .photo:nth-child(2){width:48%;position:static}.laugh.reveal .duo .photo:nth-child(2){translate:-35px 5px;scale:1.3}
+.moves{width:100%;margin-top:20px}.moves button{font-size:16px;min-height:56px}.moves button b{font-size:22px;width:32%;flex-shrink:0}
+.gallery,.strips{position:relative;inset:auto;width:100%;flex-direction:column;gap:30px;margin:30px auto 0}.gallery{gap:60px;padding-bottom:35px}.gallery img{height:auto;width:100%;max-height:52vh;object-fit:contain}.gallery span{font-size:16px;top:calc(100% + 14px)}.museum>.zh,.process>.zh{position:static;margin-top:25px}.strips>div{width:100%}.strips h3{font-size:28px;margin:18px 0 7px}.strips p{font-size:18px}.strips img{height:45vw}
+.quiz{font-size:18px;margin-top:15px}.quiz>div{gap:8px}.quiz button{font-size:16px;padding:8px 11px}.quiz #answer{font-size:15px}.app .promo{flex-direction:row;width:90%;gap:8px;margin-top:18px}.app .promo .photo{width:50%}.app #taps{font-size:21px;margin-left:16px}.finale .picture{width:60%;margin:23px auto 0}.links a{display:block;font-size:16px;padding:8px 0}.links b{display:block}
+dialog{padding:20px}.grid #inside{grid-template-columns:1fr}.grid #inside button{font-size:16px;min-height:45px}.paneltop h2{font-size:30px}.notes p,.notes p[lang=zh],.help p{font-size:16px}
+}
+@media(max-width:370px) and (orientation:portrait){#home b{display:none}}
+
+
+.moving .current .copy,.moving .current .picture,.moving .current .opening,.moving .current .gallery,.moving .current .strips{animation-delay:.48s;animation-duration:.65s}.moving .current .asidehand,.moving .current #dragline{animation:lift .4s .82s both}
+
+@media(min-aspect-ratio:901/1000){
+#frame:not(.world){background-position:center;background-size:cover}
+#frame:not(.world) #actor img,#frame:not(.world) #actor:before{visibility:hidden}
+#frame:not(.world) #actor.bounce:after{content:"Ha!";font:italic 42px Gallery;color:var(--hot);position:absolute;right:0;top:15%;animation:lift .4s both}
+#frame.static-art [data-do="turn"]{display:none}
+#frame:not(.world)[data-scene="0"]{background-image:url(posters/v0.jpg)}
+#frame:not(.world)[data-scene="1"]{background-image:url(posters/v1.jpg)}
+#frame:not(.world)[data-scene="2"]{background-image:url(posters/v2.jpg)}
+#frame:not(.world)[data-scene="3"]{background-image:url(posters/v3.jpg)}
+#frame:not(.world)[data-scene="4"]{background-image:url(posters/v4.jpg)}
+#frame:not(.world)[data-scene="5"]{background-image:url(posters/v5.jpg)}
+#frame:not(.world)[data-scene="6"]{background-image:url(posters/v6.jpg)}
+#frame:not(.world)[data-scene="7"]{background-image:url(posters/v7.jpg)}
+#frame:not(.world)[data-scene="8"]{background-image:url(posters/v8.jpg)}
+#frame:not(.world)[data-scene="9"]{background-image:url(posters/v9.jpg)}
+#frame:not(.world)[data-scene="10"]{background-image:url(posters/v10.jpg)}
+#frame:not(.world)[data-scene="11"]{background-image:url(posters/v11.jpg)}
+#frame:not(.world)[data-scene="12"]{background-image:url(posters/v12.jpg)}
+#frame:not(.world)[data-scene="13"]{background-image:url(posters/v13.jpg)}
+#frame:not(.world)[data-scene="14"]{background-image:url(posters/v14.jpg)}
+}
+@media(hover:hover){#actor:focus:not(:focus-visible){outline:none}}
+
+.world header,.world footer{--hot:#ffd472;--bg:#061613;--fg:#fff8e6;color:var(--fg);transition:color .15s}
+.world.bright header,.world.bright footer{--hot:#94520e;--bg:#fbf5e4;--fg:#0b3028}
+@media(max-aspect-ratio:9/10){.world header,.world footer{color:var(--fg);background:var(--bg)!important}}
+
+dialog{width:min(940px,91vw);max-height:89vh;background:#0a211e;color:white;margin:auto;border:2px solid #96845f;padding:32px 42px;border-radius:14px;box-shadow:0 20px 80px #08032375}
+dialog::backdrop{background:#040e0bd4;backdrop-filter:blur(10px)}
+.paneltop{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}.paneltop h2{font-size:40px;letter-spacing:0;color:#ffd982}#closePanel{width:44px;height:44px;min-width:44px;display:grid;place-items:center;background:#ffffff1c}#closePanel svg{width:26px}
+.grid #inside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}.grid #inside button{display:flex;align-items:center;text-align:left;border-top:1px solid #ffffff44;font-size:18px;gap:15px;min-height:52px}.grid #inside button:hover,.grid #inside button.chosen{color:var(--y);background:#ffffff10}.grid b{font:400 23px Space;color:#ebca87}
+.image{width:max-content;max-width:96vw;padding:18px 24px 26px}.image h2{font:600 18px/1.3 Space;text-transform:none;max-width:65vw}.image .paneltop{margin-bottom:14px}.image img{display:block;max-width:84vw;max-height:68vh;object-fit:contain;margin:auto}.notes{max-width:750px}.notes h3{font-size:25px;margin-bottom:14px}.notes p{margin:17px 0;font-size:22px;line-height:1.5}.notes p[lang=zh]{font-size:19px;color:#ffedcb}.notes #inside button{font-size:18px;padding:8px 16px;border:1px solid;border-radius:6px;margin:12px 14px 0 0}.notes #inside button:disabled{opacity:.4}.help{max-width:580px}.help p{font-size:18px;padding:8px 0}.help b{display:inline-block;width:39%;color:#eed18e}
+</style></head>
+<body>
+<main id="frame" aria-label="Interactive presentation">
+<canvas id="gl" aria-hidden="true"></canvas><div id="grain"></div><header>
+<button id="home" title="First scene · Home" aria-label="Meme Files, first scene"><svg viewBox="0 0 69 51" width="58" fill="none" aria-hidden="true">
+<path d="M5 29Q6 23 11 19C9 -2 29 -1 34 11C43 -3 62 0 60 19C77 39 56 48 34 48S-3 43 5 29Z" fill="currentColor"/>
+<g fill="#1b1036"><circle cx="22" cy="15.5" r="6.9"/><circle cx="47" cy="15.5" r="6.9"/></g><path d="M19 30Q35 40 51 30" stroke="#1b1036" stroke-width="3.8" stroke-linecap="round"/></svg><b>Meme Files</b></button>
+<span id="chapter"></span><nav id="utility" aria-label="Presentation tools"></nav>
+</header>
+<div id="story">
+<section class="cover current"  data-name="From Nailong to Milky Frog">
+<div class="spray"></div>
+<div class="art" id="poster"><div class="opening"><div class="kicker">Internet meme history &nbsp; / &nbsp; 2020 – 2026</div><h1 class="lockup">From Nailong<br>to <em>Milky Frog</em></h1><div class="subline"><p>How an AI mix-up turned a cartoon dragon into a campus meme</p><p class="zh" lang="zh-CN">从奶龙到奶蛙，一张 AI 头像如何变成校园热梗？</p></div></div></div>
+<div id="dragline"><span>Drag to rotate</span></div></section>
+<section data-name="Meet Nailong" class="sun origin">
+
+<div class="copy"><div class="kicker">Shenzhen &nbsp; / &nbsp; 2020</div>
+<h2>Meet <em>Nailong</em></h2>
+<p>Seventh Impression introduced a little yellow dragon called Nailong (奶龙) in short videos. His round belly and wide eyes made him easy to spot.</p>
+<p lang="zh" class="zh">2020 年，深圳第七印象推出了奶龙。圆肚子、大眼睛成了这只小黄龙的招牌。</p>
+<div class="stats"><span><b>39M+</b>followers</span><span><b>200+</b>brand partners</span><span><b>2,000+</b>products</span></div>
+<small>Figures reported by ifeng in 2026</small></div>
+<div class="picture tilt"><button class="photo"><img src="media/01.jpg" alt="Nailong running through a sunny courtyard"></button><div class="hand">The original dragon</div></div></section>
+<section data-name="The AI avatar" class="night accident">
+
+<div class="copy"><div class="kicker">October 2024 &nbsp; / &nbsp; The avatar</div>
+<h2>Someone asked<br>for <em>a dragon.</em></h2>
+<p>Fans trace Milky Frog (奶蛙) to a request for an AI avatar of Nailong. The yellow belly looked familiar. The eyes belonged to a frog.</p>
+<p class="zh" lang="zh">据网友追溯，有人想用 AI 生成一张奶龙头像，却得到了一只长着青蛙眼睛的“奶蛙”。</p>
+<button class="act" data-do="turn">Turn the frog around</button></div>
+<div class="asidehand">Hello, Naiwa!</div></section>
+<section data-name="From avatar to meme" class="bubble timeline">
+
+<div class="copy"><div class="kicker">The long pause</div>
+<h2>When did the frog <em>take off?</em></h2>
+<div class="timepath"><div><b>Oct 2024</b><p>A strange avatar appears in an AI chat app.</p></div><div><b>Early 2026</b><p>Fans remix it around Lunar New Year. The frog shows up in videos and replies.</p></div></div>
+<p class="zh" lang="zh">从 2024 年 10 月的头像，到 2026 年春节前后的二创热潮，奶蛙等了一年多才走红。</p></div>
+<div class="picture"></div></section>
+<section data-name="The laugh" class="blue laugh">
+
+<div class="copy"><div class="kicker">The remix</div>
+<h2>One laughs.<br>One <em>stares.</em></h2>
+<p>Fans gave Nailong a huge belly laugh. Put a straight-faced frog next to him and suddenly you have a reaction shot.</p>
+<p class="zh" lang="zh">网友让奶龙捧腹大笑，再把一脸严肃的奶蛙放在旁边。两张脸放一起，就有了笑点。</p>
+<button class="act" data-do="swap">Bring them closer</button></div>
+<div class="picture duo"><button class="photo"><img src="media/03.jpg" alt="The belly laugh"></button><button class="photo"><img src="media/04.jpg" alt="Laughing Nailong beside the unimpressed Milky Frog"></button></div></section>
+<section data-name="How to speak frog" class="violet grammar">
+
+<div class="copy"><div class="kicker">A reaction in four moves</div><h2>How to <em>speak frog</em></h2>
+<div class="moves">
+<button data-do="stare"><b>Stare</b>When the teacher says “quick quiz.”</button>
+<button data-do="laugh"><b>Laugh</b>When it’s last week’s quiz.</button>
+<button data-do="reverse"><b>Rewind</b>When you remember your score.</button>
+<button data-do="print"><b>Print</b>When the group chat needs a mascot.</button>
+</div><p lang="zh" class="zh">突击测验？愣住。原来考过了？大笑。想起上次的分数？快倒带。想带进教室？打印出来！</p>
+</div><div class="asidehand" id="reaction">Try a move!</div></section>
+<section data-name="Campus cutouts" class="lime campus">
+
+<div class="copy"><div class="kicker">The campus tour</div><h2>The frog <em>goes<br>to college</em></h2>
+<p>Students passed frog cutouts around more than 100 campuses. Then they held an online vote for the best-looking campus frog.</p>
+<p class="zh" lang="zh">上百所高校的学生开始传递奶蛙立牌，还在网上发起了“最美校园奶蛙”评选。</p>
+<button class="act" data-do="rain">Drop 100 frogs</button></div>
+<div class="picture tilt"><button class="photo"><img src="media/05.jpg" alt="Campus frog cutouts photographed at different universities"></button><div class="hand">Where would ours go?</div></div></section>
+<section data-name="The Nai family" class="bubble family">
+
+<div class="copy"><div class="kicker">The Nai family &nbsp; / &nbsp; 奶式家族</div>
+<h2>Is that my <em>cousin?</em></h2>
+<p>Fans borrowed the yellow skin, the blank stare and even the first part of the name. Soon the frog had a dog, a cat and an egg in the family.</p>
+<p class="zh" lang="zh">黄色、呆萌神情，再加一个“奶”字。奶狗、奶猫、奶蛋就这样成了一家人。</p>
+<div class="prompt">What would you add to the family?</div>
+</div><div class="picture duo"><button class="photo"><img src="media/06.jpg" alt="Three yellow characters that fans grouped together"></button><button class="photo"><img src="media/07.jpg" alt="A cat and three yellow internet characters"></button></div></section>
+<section data-name="The frog museum" class="museum night">
+<div class="copy"><div class="kicker">Milk Frog Art History</div><h2>Who let the <em>frog</em> into the museum?</h2></div>
+<div class="gallery"><button class="photo"><img src="media/09.jpg" alt="Milky Frog as the Mona Lisa"><span>Mona Lisa</span></button>
+<button class="photo"><img src="media/10.jpg" alt="Melting frogs in The Persistence of Memory"><span>The Persistence of Memory</span></button>
+<button class="photo"><img src="media/11.jpg" alt="Milky Frog in The Swing"><span>The Swing</span></button></div>
+<p class="zh" lang="zh">网友把奶蛙放进世界名画。你第一眼认出的是哪一幅？</p></section>
+<section data-name="The mock exam" class="sun exam">
+
+<div class="copy"><div class="kicker">Naiwa Studies &nbsp; / &nbsp; 奶蛙学</div>
+<h2>A made-up course.<br><em>A real quiz.</em></h2>
+<p>Fans wrote a textbook and set a mock final. People took the test and posted their scores.</p>
+<p class="zh" lang="zh">网友编教材、出模拟期末卷，还真的有人参加考试，晒出了成绩。</p>
+<div class="quiz"><b>What did the user ask AI to draw?</b><div><button data-do="no">A frog</button><button data-do="yes">A dragon</button><button data-do="no">A cat</button></div><div id="answer" role="status"></div></div></div>
+<div class="picture tilt"><button class="photo"><img src="media/12.jpg" alt="The fan-made textbook and mock final exam"></button><div class="hand">This counts as revision.</div></div></section>
+<section data-name="A frog in your pocket" class="violet app">
+
+<div class="copy"><div class="kicker">From the App Store to Steam</div><h2>Tap the <em>frog.</em></h2>
+<p>An app lets you play the laugh backwards or on repeat. In November 2026, a frog game even appeared on Steam.</p>
+<p lang="zh" class="zh">奶蛙 App 可以倒放和循环笑声。2026 年 11 月，奶蛙还出现在了 Steam 游戏里。</p>
+<button class="act" data-do="tap">Make him laugh</button><span id="taps" aria-live="polite"></span></div>
+<div class="picture promo"><button class="photo"><img src="media/14.jpg" alt="Milky Frog app on the App Store"></button><button class="photo"><img src="media/15.jpg" alt="The Steam game featuring Milky Frog"></button></div></section>
+<section data-name="How a remix spreads" class="blue process">
+<div class="copy"><div class="kicker">The next remix</div><h2>One post <em>leads to another</em></h2></div>
+<div class="strips"><div><button class="photo"><img src="media/03.jpg" alt="Laughing dragon"></button><h3>Start with a joke</h3><p>Pick a face your friends know.</p></div>
+<div><button class="photo"><img src="media/13.jpg" alt="Artists reinterpreting the frog in painting and embroidery"></button><h3>Change the medium</h3><p>Paint it or stitch it into fabric.</p></div>
+<div><button class="photo"><img src="media/08.jpg" alt="A virtual gallery of frog paintings"></button><h3>Share the result</h3><p>Give someone else a starting point.</p></div></div>
+<p class="zh" lang="zh">从一个熟悉的笑点出发，用国画、刺绣或虚拟展览重新演绎，再交到下一个人手里。</p></section>
+<section data-name="Who owns a meme?" class="night rights">
+<div class="copy"><div class="kicker">December 2026 &nbsp; / &nbsp; The dispute</div><h2>Who can <em>sell</em><br>the frog?</h2>
+<p>Nailong’s studio challenged the commercial use of Milky Frog. Naiwa Technology said it had filed 190 trademark applications. Six for the name had been approved.</p>
+<p class="zh" lang="zh">奶龙运营方对奶蛙的商业使用提出异议。奶蛙科技称已申请 190 件相关商标，其中 6 件文字商标已获准注册。</p>
+<small>Reported by Lianhe Zaobao, 18 December 2026</small></div>
+<div class="picture duo"><button class="photo"><img src="media/16.jpg" alt="Records of trademark applications for the name 奶蛙"></button><button class="photo"><img src="media/17.jpg" alt="Fans debating who the frog belongs to"></button></div>
+</section>
+<section data-name="Your turn" class="violet finale">
+<div class="copy"><div class="kicker">Your turn</div>
+<h2>Which one<br>would <em>you</em> send?</h2>
+<p>Your group project is due at midnight. It’s 11:59. Someone asks, “Are we done?”</p>
+<p class="zh" lang="zh">奶龙给人安慰，奶蛙让人苦中作乐。小组作业午夜截止。现在是 23:59，群里有人问“做完了吗？”你会发哪一个？</p>
+<div class="choices"><button class="act" data-do="dragon">Nailong</button><button class="act" data-do="frog">Milky Frog</button></div><div id="chosen" role="status"></div></div>
+<div class="picture"><button class="photo"><img src="media/01.jpg" alt="Nailong"></button></div>
+</section>
+<section data-name="Sources and credits" class="night credits">
+<div class="copy"><div class="kicker">Sources &amp; credits</div><h2>Behind <em>the frog</em></h2>
+<div class="links">
+<a href="https://news.bjd.com.cn/2026/12/17/12070904.shtml"><b>Beijing Daily</b><span>Nailong and the AI avatar</span></a>
+<a href="https://biz.ifeng.com/c/8y84B2gXF7C"><b>ifeng</b><span>Campus cutouts, fan art and the exam</span></a>
+<a href="https://neta.art/explore/work/zh-TW/milk-frog-art-history"><b>neta.art</b><span>Milk Frog Art History</span></a>
+<a href="https://apps.apple.com/cn/app/id6761310915"><b>App Store</b><span>The interactive frog app</span></a>
+<a href="https://store.steampowered.com/app/5432290/"><b>Steam</b><span>The frog game</span></a>
+<a href="https://www.zaobao.com.sg/news/china/story20261218-10174229"><b>Lianhe Zaobao</b><span>The trademark dispute</span></a></div>
+<small>3D model and images from the original presentation. Rendered with Three.js.</small>
+<button class="act" data-do="restart">Play again</button></div><div class="asidehand">Thank you!</div></section>
+
+
+</div>
+<div id="actor" role="button" title="Drag to rotate · Scroll to zoom · Tap to laugh · Double-click to reset" tabindex="0" aria-label="Milky Frog model. Drag to rotate, scroll to zoom, or press Enter to play."><img id="still" src="hero.png" alt="Milky Frog"></div>
+<footer><div id="counter"><b id="number">01</b><span>/</span>15</div><div id="track"></div><div id="nav"></div></footer>
+</main>
+<dialog id="panel"><div class="paneltop"><h2></h2><button id="closePanel" title="Close · Esc" aria-label="Close"></button></div><div id="inside"></div></dialog>
+<div id="live" class="sr" aria-live="polite"></div><div role="status" id="toast"></div>
+<script>'use strict';
+const one=(s,d=document)=>d.querySelector(s),all=(s,d=document)=>[...d.querySelectorAll(s)],root=document.documentElement,frame=one('#frame'),slides=all('section'), actor=one('#actor'),panel=one('dialog'), mobile=matchMedia('(max-aspect-ratio: 9/10)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const notes=[
+["Which yellow face did you recognize first? Today I’ll show you how a request for a cartoon avatar ended up on university campuses.","开场先让同学认脸。拖动奶蛙，等大家反应后再翻页。"],
+["Look at the eyes and the round belly. Keep those two details in mind. They’re the reason we can still see Nailong in a very different face.","先介绍深圳团队和 2020 年上线的奶龙。下方数字来自凤凰网报道，选一组讲即可。"],
+["According to the story fans pieced together, someone wanted a profile picture of Nailong. Which detail would you fix first if this were your avatar?","拖动模型看侧面，指出眼睛、黄皮肤和肚子。起源来自网友追溯。"],
+["The picture appeared in October 2024. It took more than a year for lots of people to start replying with it. What changed when fans began making videos?","对照两个日期，把重点放在从静态头像到网友二创的转变。"],
+["The laugh is funny on its own. Now watch the other face. It looks exactly like my friend when I tell a joke that only I understand.","点按钮突出右侧的奶蛙。停顿两秒，让同学自己发现反差。"],
+["Imagine getting a surprise quiz. Which reaction would you send to the class chat? Let’s try all four.","依次点四行。默认静音，按 M 可开合成音效。"],
+["A phone screen is private. A cardboard frog in the library turns the same joke into something strangers can share. Where would you put one on our campus?","点击 Drop 100 frogs。飘落的 100 只奶蛙是规模示意，不代表具体学校。"],
+["Once people recognized the pattern, they could invent relatives. What would our school mascot look like in this family?","可点开图片看大图。请同学给学校吉祥物取一个奶字开头的名字。"],
+["Which painting did you recognize first? Even when the face changes, the pose, the landscape or the melting clocks can give the painting away.","从左到右是《蒙娜丽莎》《记忆的永恒》《秋千》的网友改编。点图放大，按 Esc 返回。"],
+["The course is a joke, but people really did share their scores. Here’s our own one-question final. What was the original request?","等大家作答再点选项。正确答案是 A dragon，题目是本次课堂自编的。"],
+["What happens when we turn a reaction image into a button? Try tapping the frog. Every tap lets you choose the timing of the joke.","点模型或按钮。这里是课堂互动示例，音效为合成音。右侧是应用和游戏的原稿截图。"],
+["Someone sees a funny picture, paints a new version and shares it. That painting might give another person the idea for an entire virtual gallery.","从左到右讲清楚二创过程。让同学想一个适合自己的媒介。"],
+["Fans sharing a joke and companies selling products raise different questions. In December 2026, the studio publicly challenged commercial use. What would you want to know before selling a toy?","截至 2026 年 12 月 18 日的报道。区分商标申请、核准注册和权利争议，此页没有给出法院判决。"],
+["For me, Nailong offers comfort. The frog lets me laugh at a situation I can’t fix. Which face would you send at 11:59, and why?","读出作业场景，让同学举手选奶龙或奶蛙。点选后读出回应，最后回扣表情包如何表达情绪。"],
+["A studio gave us a dragon. An AI tool changed its face. People gave that face a thousand different meanings. Thank you. Any questions?","这里是来源页。需要回到某一幕时按 O 打开目录，Home 回到开头。"]
+];
+const icons={
+grid:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/>',
+full:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',
+notes:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/>',
+mute:'<path d="M11 4L5 9H2v6h3l6 5zm5 6 5 5m0-5-5 5"/>',
+sound:'<path d="M11 4L5 9H2v6h3l6 5zM15 9q3 3 0 6M18 5q7 7 0 14"/>',
+play:'<path d="M6 4v16l13-8z"/>',pause:'<path d="M8 5v14M16 5v14" stroke-width="4"/>',
+prev:'<path d="M15 5l-7 7 7 7"/>',next:'<path d="M9 5l7 7-7 7"/>',
+close:'<path d="M5 5l14 14M5 19L19 5"/>',
+help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2q-2 1.3-2 2.5M12 17h.01"/>'};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">'+icons[k]+'</svg>';
+function btn(id,t,fn,parent='#utility',symbol=id){let b=document.createElement('button');b.id=id;b.title=t;b.setAttribute('aria-label',t);b.onclick=fn;b.innerHTML=icons[symbol]?icon(symbol):symbol;one(parent).append(b);return b}
+const cn=btn('cn','中文字幕 · C',toggleCn,'#utility','<span>中</span>'),sound=btn('mute','Sound / 音效 · M',toggleSound),play=btn('play','Autoplay / 自动播放 · A',togglePlay),grid=btn('grid','Overview / 目录 · O',()=>openPanel('grid')),noter=btn('notes','Speaker notes / 讲稿 · N',()=>openPanel('notes')),help=btn('help','Shortcuts / 快捷键 · ?',()=>openPanel('help')),full=btn('full','Fullscreen / 全屏 · F',fullscreen),prev=btn('prev','Previous / 上一页',()=>step(-1),'#nav'),next=btn('next','Next / 下一页',()=>step(1),'#nav');
+one('#home').onclick=()=>show(0);
+const two=n=>String(n).padStart(2,'0');
+const track=slides.map((s,i)=>btn('page'+i,two(i+1)+'  '+s.dataset.name,()=>show(i),'#track',''));
+one('#closePanel').innerHTML=icon('close');one('#closePanel').onclick=()=>panel.close();
+panel.onclick=e=>{if(e.target===panel)panel.close()};
+all('.links a').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
+let idx=0,mode='',playing=false,timer=0,muted=true,audio,taps=0,notice,anim=0;
+// Each shot uses stage coordinates for the focal point, height, azimuth, elevation and camera distance.
+const shots=[
+[1162,407,519,.36,.135,3.55],[1322,534,328,2.57,.18,3.6],[1188,662,995,-.18,.03,2.45],[1150,440,494,3.15,.20,3.8],[972,452,469,.74,.16,3.6],[1168,406,499,-.44,.14,3.3],[278,463,399,-.49,.17,3.33],[1322,528,341,-.75,.18,3.4],[228,568,318,2.48,.16,3.3],[931,555,332,-.42,.20,3.2],[840,435,473,.18,.17,3.4],[235,497,378,-.66,.15,3.5],[293,423,468,2.35,.16,3.3],[1284,425,474,.52,.18,3.7],[1276,429,428,.04,.155,3.6]];
+const poses=shots.map(([x,y,h,az,e,d],id)=>[x-h*.38,y-h*.49,h*.76,h,az,e,d,x,y,id]);
+function fit(){root.style.setProperty('--scale',Math.min(innerWidth/1600,innerHeight/900));if(mobile.matches)frame.style.setProperty('--mw',Math.min(innerWidth/800,.97))}
+fit();addEventListener('resize',fit);
+function show(n,change=true){
+ if(change)one('#toast').classList.remove('show');
+ n=Math.max(0,Math.min(slides.length-1,n));let old=idx;idx=n;
+ if(one('#rain')){cancelAnimationFrame(anim);one('#rain').remove()}
+ if(change&&old!==idx)frame.classList.add('moving');
+ const slide=slides[idx];slides.forEach((s,i)=>s.classList.toggle('current',idx===i));
+ let style=getComputedStyle(slide);
+ for(let k of ['--bg','--glow','--hot','--fg'])root.style.setProperty(k,style.getPropertyValue(k));
+ one('meta[name=theme-color]').content=style.getPropertyValue('--bg').trim();
+ track.forEach((b,i)=>{b.className=i<idx?'past':i===idx?'here':'';if(i===idx)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ one('#number').textContent=two(idx+1);prev.disabled=idx===0;next.disabled=idx===slides.length-1;
+ one('#live').textContent=(idx+1)+' / '+slides.length+' '+slide.dataset.name;
+ one('#chapter').textContent=['Prologue','The original','The accident','The long pause','The remix','Meme mechanics','Campus life','The Nai family','The gallery','Naiwa Studies','The app','Co-creation','The dispute','Your turn','Credits'][idx];
+ frame.dataset.scene=String(idx);
+ let pos=poses[idx];actor.classList.toggle('hidden',!pos);actor.classList.remove('paper','bounce');actor.style.transform='';actor.tabIndex=pos?0:-1;
+ if(pos){['left','top','width','height'].forEach((k,i)=>actor.style[k]=pos[i]+'px');window.frog?.set(pos)}
+ if(mobile.matches){actor.appendChild(one('#gl'));if(pos)slide.appendChild(actor);else frame.appendChild(actor);one('#story').scrollTop=0}else {if(actor.parentNode!==frame)frame.appendChild(actor);if(one('#gl').parentNode!==frame)frame.prepend(one('#gl'))}
+ if(change){try{history.replaceState(null,'',idx?'#'+(idx+1):location.href.split('#')[0])}catch{}}
+ if(old!==idx)tone('tick');
+ if(panel.open&&mode==='notes')renderNotes();
+ if(playing)restartTime();
+ if((document.activeElement.tagName==='BUTTON'||document.activeElement===actor)&&!panel.open)document.activeElement.blur()
+}
+function startScene(){show((parseInt(location.hash.slice(1),10)||1)-1,false)}
+startScene();addEventListener('hashchange',startScene);mobile.addEventListener('change',()=>show(idx,false));
+function step(d){show(idx+d)}
+function toast(t){one('#toast').textContent=t;one('#toast').classList.add('show');clearTimeout(notice);notice=setTimeout(()=>one('#toast').classList.remove('show'),1400)}
+function toggleCn(){let on=frame.classList.toggle('bilingual');cn.setAttribute('aria-pressed',on);cn.innerHTML=on?'<span>EN</span>':'<span>中</span>';toast(on?'中文字幕已开启':'English only')}
+function toggleSound(){try{if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();audio.resume();muted=!muted;sound.innerHTML=icon(muted?'mute':'sound');sound.setAttribute('aria-pressed',!muted);tone('tap');toast(muted?'已静音':'音效已开启')}catch{toast('Audio unavailable')}}
+function tone(type){if(muted||!audio)return;const seq=type==='laugh'?[450,320,480,300,410]:type==='tick'?[260]:[490,660];seq.forEach((freq,i)=>{let o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.105;o.type='sine';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq*(type==='laugh'?.58:1.3),t+.09);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(type==='tick'?.033:.12,t+.013);g.gain.exponentialRampToValueAtTime(.0001,t+.14);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.16)})}
+function restartTime(){clearTimeout(timer);if(idx===slides.length-1){playing=false;play.innerHTML=icon('play');play.setAttribute('aria-pressed',false);return}timer=setTimeout(()=>step(1),14000)}
+function togglePlay(){if(!playing&&idx===14)show(0);playing=!playing;play.innerHTML=icon(playing?'pause':'play');play.setAttribute('aria-pressed',playing);if(playing)restartTime();else clearTimeout(timer);toast(playing?'自动播放 · 14 秒 / 页':'已暂停')}
+async function fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else if(root.requestFullscreen)await root.requestFullscreen();else if(root.webkitRequestFullscreen)root.webkitRequestFullscreen();else throw Error()}catch{toast('请按 F11 进入浏览器全屏')}}
+function renderNotes(){one('#inside').innerHTML='<h3>'+two(idx+1)+' / '+slides[idx].dataset.name+'</h3><p>'+notes[idx][0]+'</p><p lang="zh">'+notes[idx][1]+'</p>';btn('np','Previous',()=>step(-1),'#inside','上一页').disabled=!idx;btn('nn','Next',()=>step(1),'#inside','下一页').disabled=idx===14}
+function openPanel(kind,img){
+ if(panel.open){panel.close();if(kind===mode)return}
+ if(playing)togglePlay();mode=kind;panel.className=kind;one('h2',panel).textContent={grid:'All scenes',notes:'Speaker notes',help:'Shortcuts',image:img?.alt}[kind];let inside=one('#inside');inside.replaceChildren();
+ if(kind==='grid')slides.forEach((s,i)=>{let b=btn('jump'+i,s.dataset.name,()=>{panel.close();show(i)},'#inside','<b>'+two(i+1)+'</b> '+s.dataset.name);if(idx===i)b.className='chosen'});
+ if(kind==='notes')renderNotes();
+ if(kind==='image')inside.append(img.cloneNode());
+ if(kind==='help')inside.innerHTML=[['←  →  /  Space','Previous or next scene · 翻页'],['Home / End','First or last scene · 首尾页'],['F','Fullscreen · 全屏'],['O','Overview · 目录'],['N','Speaker notes · 讲稿'],['C','Chinese subtitles · 中文字幕'],['M','Sound · 音效'],['A','Autoplay · 自动播放'],['R','Reset model · 重置模型'],['Esc','Close · 关闭']].map(r=>'<p><b>'+r[0]+'</b>'+r[1]+'</p>').join('');
+ panel.showModal()
+}
+all('.photo').forEach(b=>b.onclick=()=>openPanel('image',one('img',b)));
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ let k=e.key.toLowerCase();
+ if(k==='escape')return;
+ if(panel.open&&mode!=='notes'&&!['o','n','?'].includes(k))return;
+ if((k===' '||k==='enter')&&(e.target.closest('button,a')||k==='enter'&&e.target===actor))return;
+ if(e.repeat&&k.length===1)return;
+ let call=({'arrowright':()=>step(1),'arrowdown':()=>step(1),pagedown:()=>step(1),' ':()=>step(1),'enter':()=>step(1),arrowleft:()=>step(-1),arrowup:()=>step(-1),pageup:()=>step(-1),backspace:()=>step(-1),home:()=>show(0),end:()=>show(14),c:toggleCn,m:toggleSound,a:togglePlay,f:fullscreen,o:()=>openPanel('grid'),n:()=>openPanel('notes'),'?':()=>openPanel('help'),r:reset})[k];if(call){e.preventDefault();call()}
+});
+document.addEventListener('click',e=>{if(e.detail>0&&e.target.closest('button')&&!panel.open)document.activeElement.blur()});
+let swipe;
+frame.addEventListener('touchstart',e=>{if(e.touches.length===1&&!e.target.closest('#actor,button,a'))swipe=e.touches[0];else swipe=null},{passive:true});
+frame.addEventListener('touchend',e=>{if(!swipe)return;let d=e.changedTouches[0],dx=d.clientX-swipe.clientX;if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(d.clientY-swipe.clientY)*1.4)step(dx<0?1:-1);swipe=null},{passive:true});
+frame.addEventListener('click',e=>{if(e.target.closest('#actor,button,a,header,footer,.moves,.quiz')||mobile.matches||getSelection().toString())return;step(1)});
+function reset(){if(!poses[idx])return;actor.classList.remove('paper');actor.style.transform='';window.frog?.set(poses[idx])}
+let down;
+actor.onpointerdown=e=>{actor.setPointerCapture(e.pointerId);down={x:e.clientX,y:e.clientY,moved:0}};
+actor.onpointermove=e=>{if(!down)return;let dx=e.clientX-down.x,dy=e.clientY-down.y;down.x=e.clientX;down.y=e.clientY;down.moved+=Math.abs(dx)+Math.abs(dy);if(down.moved>4)window.frog?.rotate(dx,dy)};
+actor.onpointerup=()=>{if(down&&down.moved<6)laugh();down=null};actor.onpointercancel=()=>down=null;
+actor.ondblclick=reset;actor.onwheel=e=>{e.preventDefault();window.frog?.zoom(e.deltaY)};
+actor.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();laugh()}};
+function laugh(){window.frog?.laugh();tone('laugh');actor.classList.remove('bounce');void actor.offsetWidth;actor.classList.add('bounce');if(idx===10)one('#taps').textContent='Ha! × '+(++taps)}
+function rain(){
+ if(one('#rain')){cancelAnimationFrame(anim);one('#rain').remove()}
+ let c=document.createElement('canvas');c.id='rain';document.body.append(c);const ctx=c.getContext('2d'),w=c.width=innerWidth,h=c.height=innerHeight,born=performance.now(),img=one('#still'),drops=Array.from({length:100},(_,i)=>({x:Math.random()*w,r:Math.random()*4-2,delay:i*25,size:(.032+Math.random()*.06)*w}));
+ function paint(t){ctx.clearRect(0,0,w,h);for(let d of drops){let f=(t-born-d.delay)/1650;if(f<0||f>1)continue;ctx.save();ctx.translate(d.x+Math.sin(f*7)*40,-d.size+(h+2*d.size)*f*f);ctx.rotate(d.r*f*3);ctx.drawImage(img,-.415*d.size,-d.size/2,.83*d.size,d.size);ctx.restore()}if(t-born<4300)anim=requestAnimationFrame(paint);else c.remove()}
+ if(!reduced.matches)anim=requestAnimationFrame(paint);else{c.remove();toast('100+ campuses')}
+}
+all('[data-do]').forEach(b=>b.onclick=()=>{
+ let k=b.dataset.do;
+ if(idx===5){all('.moves button').forEach(a=>a.classList.toggle('selected',a===b));reset();one('#reaction').textContent={stare:'Seriously?',laugh:'Ha ha ha!',reverse:'Back we go!',print:'Take me to class!'}[k]}
+ if(k==='restart')show(0);
+ if(k==='turn'||k==='reverse'){if(window.frog)window.frog.spin(k==='reverse'?-1:1);else actor.animate([{transform:'rotateY(0)'},{transform:'rotateY(360deg)'}],1100)}
+ if(k==='swap')b.textContent=slides[4].classList.toggle('reveal')?'Back to the laugh':'Bring them closer';
+ if(k==='stare')window.frog?.front();
+ if(k==='print'){actor.classList.add('paper');window.frog?.print()}
+ if(k==='laugh'||k==='tap')laugh();
+ if(k==='rain')rain();
+ if(k==='yes'||k==='no'){tone('tap');one('#answer').textContent=k==='yes'?'Correct! They wanted a Nailong avatar.':'Try again. Think of the original cartoon.'}
+ if(k==='frog'||k==='dragon'){one('#chosen').textContent=k==='dragon'?'Nailong says, “We’ve got this!”':'Milky Frog has left the chat.';if(k==='frog')laugh();else one('.finale .photo').animate([{rotate:'0deg'},{rotate:'12deg'},{rotate:'0deg'}],500)}
+});
+</script><script src="three.js" defer></script><script src="model.js" defer></script></body></html>
