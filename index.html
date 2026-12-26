@@ -36,7 +36,7 @@
 <link rel="preload" href="head.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="three.js" as="script">
-<link rel="preload" href="model.js?v=face5" as="script">
+<link rel="preload" href="model.js?v=perform6" as="script">
 <link rel="preload" href="frog-lite.glb" as="fetch" crossorigin>
 <style>@font-face{font-display:swap;font-family:Gallery;src:url(head.woff2)}@font-face{font-display:swap;font-family:Gallery;font-style:italic;src:url(italic.woff2)}@font-face{font-display:swap;font-family:Space;src:url(space.woff2);font-weight:400 550}@font-face{font-display:swap;font-family:Space;src:url(bold.woff2);font-weight:600 900}
 *{box-sizing:border-box;padding:0;margin:0}button,a{color:inherit;font:inherit}button{background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,#actor:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
@@ -539,7 +539,7 @@ const flatLaugh=(()=>{
    actor.classList.remove('performing');
    frame.classList.remove('rendered-laugh');
  };
- function prepare(){if(!sheet.src)sheet.src='laugh-motion.webp?v=face5'}
+ function prepare(){if(!sheet.src)sheet.src='laugh-motion.webp?v=perform6'}
  function start(){
    stop();
    if(actor.classList.contains('ready'))return;
@@ -609,7 +609,7 @@ all('[data-do]').forEach(b=>b.onclick=()=>{
   if(!w.lessonReady || !d.getElementById('full')){w.switchToClassroom();return}
   if(w.isLessonFile){call('libSource');call('modelSource')}
   else{
-   load('three.js',function(){load('model.js?v=face5',function(){
+   load('three.js',function(){load('model.js?v=perform6',function(){
      if(!w.THREE)w.switchToClassroom()
    })});
   }
